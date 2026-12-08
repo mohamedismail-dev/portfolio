@@ -5,8 +5,9 @@ const MOB=matchMedia('(max-width:800px),(max-aspect-ratio:4/5)').matches;
 const FINE=matchMedia('(pointer:fine)').matches&&!RM;
 const hash=location.hash;const SHOT=hash.startsWith('#shot');
 let L=H.lang==='ar'?'ar':'en';
-if(hash.includes('ar'))L='ar';
-if(hash.includes('light'))H.dataset.theme='light';
+/* language and theme come from the visitor's own device/browser; only screenshot links may force them */
+if(SHOT&&hash.includes('ar'))L='ar';
+if(SHOT&&hash.includes('light'))H.dataset.theme='light';
 const wordsOf=(t)=>t.split(' ').map((w,i)=>`<span class="wm"><span class="wi" style="--i:${i}">${w}</span></span>`).join(' ');
 function chars(t,l){if(l==='ar')return t.split(' ').map((w,i)=>`<span class="ch" style="--i:${i*3}">${w}</span>`).join(' ');
  return [...t].map((c,i)=>`<span class="ch" style="--i:${i}">${c}</span>`).join('')}
@@ -51,7 +52,7 @@ function render(){render0();localize()}
 {const ld=document.getElementById('loader');const go=()=>{H.classList.add('go');try{nameFix(2600)}catch(e){}};if(SHOT||RM||!ld)go();else{new MutationObserver(()=>{if(ld.classList.contains('done'))go()}).observe(ld,{attributes:true,attributeFilter:['class']});setTimeout(go,3400)}}
 /* loader */
 /* warm both language fonts up front */
-try{document.fonts.load('700 1em Blaka','محمد إسماعيل');document.fonts.load('400 1em Cairo','محمد');document.fonts.load('600 1em Cairo','محمد')}catch(e){}
+try{document.fonts.load('700 1em Lemonada','محمد إسماعيل');document.fonts.load('400 1em Cairo','محمد');document.fonts.load('600 1em Cairo','محمد')}catch(e){}
 const DONE=()=>{$('#loader').classList.add('done');H.style.setProperty('--d0','0s')};
 if(SHOT||RM){$('#loader').style.display='none';H.style.setProperty('--d0','0s')}
 else{H.style.setProperty('--d0','.25s');const t0=performance.now(),lc=$('#lc'),lb=$('#lb');
@@ -84,7 +85,7 @@ addEventListener('scroll',()=>{if(scrollY>20||scrollY<40&&performance.now()>5000
 $('#theme').onclick=()=>{const go=()=>{const t=H.dataset.theme==='light'?'dark':'light';H.dataset.theme=t;try{localStorage.setItem('mi-theme',t)}catch(e){}$('meta[name=theme-color]').content=t==='light'?'#f6f1e8':'#0f0b08'};
  if(!RM&&!MOB&&document.startViewTransition){const r=$('#theme').getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,vt=document.startViewTransition(go);
   vt.ready.then(()=>{const rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));H.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${rad}px at ${x}px ${y}px)`]},{duration:700,easing:'cubic-bezier(.25,.7,.3,1)',pseudoElement:'::view-transition-new(root)'})}).catch(()=>{})}else go()};
-$('#lang').onclick=()=>{L=L==='ar'?'en':'ar';try{localStorage.setItem('mi-lang',L)}catch(e){}scrollTo(0,0);H.style.setProperty('--d0','0s');H.classList.add('quick');H.classList.remove('namefix');nameFix(1400);$('#loader').classList.add('done');Promise.race([Promise.all([document.fonts.load('700 1em Blaka','محمد إسماعيل'),document.fonts.load('400 1em Cairo','محمد'),document.fonts.load('italic 1em "Instrument Serif"','Ismail'),document.fonts.load('700 1em "Space Grotesk"','Mohamed')]),new Promise(r=>setTimeout(r,250))]).then(()=>render())};
+$('#lang').onclick=()=>{L=L==='ar'?'en':'ar';try{localStorage.setItem('mi-lang',L)}catch(e){}scrollTo(0,0);H.style.setProperty('--d0','0s');H.classList.add('quick');H.classList.remove('namefix');nameFix(1400);$('#loader').classList.add('done');Promise.race([Promise.all([document.fonts.load('700 1em Lemonada','محمد إسماعيل'),document.fonts.load('400 1em Cairo','محمد'),document.fonts.load('italic 1em "Instrument Serif"','Ismail'),document.fonts.load('700 1em "Space Grotesk"','Mohamed')]),new Promise(r=>setTimeout(r,250))]).then(()=>render())};
 /* marquee */
 const mq=$('#mq');mq.innerHTML+=mq.innerHTML;let mx0=0;
 /* layout: pinned horizontal work */
